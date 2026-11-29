@@ -3,14 +3,15 @@ import Script from "next/script";
 import LegacyTerminal from "../LegacyTerminal";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   "title": "Legacy Terminal | DIGDUG.DO",
-  "description": "Visit the original DIGDUG.DO Terminal and follow the transition from the legacy experience to Flatverse.",
+  "description": "The Legacy Terminal is the original DIGDUG.DO experience. New players can play Flatverse Testnet at play.digdug.do.",
   "alternates": {
     "canonical": "https://old.digdug.do/"
   },
   "openGraph": {
     "title": "Legacy Terminal | DIGDUG.DO",
-    "description": "Visit the original DIGDUG.DO Terminal and follow the transition from the legacy experience to Flatverse.",
+    "description": "The Legacy Terminal is the original DIGDUG.DO experience. New players can play Flatverse Testnet at play.digdug.do.",
     "url": "https://old.digdug.do/",
     "siteName": "DIGDUG.DO",
     "type": "website",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   "twitter": {
     "card": "summary_large_image",
     "title": "Legacy Terminal | DIGDUG.DO",
-    "description": "Visit the original DIGDUG.DO Terminal and follow the transition from the legacy experience to Flatverse.",
+    "description": "The Legacy Terminal is the original DIGDUG.DO experience. New players can play Flatverse Testnet at play.digdug.do.",
     "images": [
       {
         "url": "https://www.digdug.do/toastpunk-terminal-prison.png",
