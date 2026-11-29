@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DIGDUG.DO — DIG Free Crypto Treasure",
-  description: "Withdraw What You DUG. DO Whatever You Want.",
+  title: "DIGDUG.DO | Flatverse Mining and Exploration Game",
+  description: "DIGDUG.DO is home to Flatverse, an online mining and exploration game. Play the Testnet, explore beyond the Ice Wall, and extract finds for simulated rewards.",
 
   icons: {
     icon: "/icon.png",
@@ -23,17 +23,17 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "DIGDUG.DO — DIG Free Crypto Treasure",
-    description: "Withdraw What You DUG. DO Whatever You Want.",
-    url: "https://digdug.do",
+    title: "DIGDUG.DO | Flatverse Mining and Exploration Game",
+    description: "DIGDUG.DO is home to Flatverse, an online mining and exploration game. Play the Testnet, explore beyond the Ice Wall, and extract finds for simulated rewards.",
+    url: "https://www.digdug.do/",
     siteName: "DIGDUG.DO",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "DIGDUG.DO — DIG Free Crypto Treasure",
-    description: "Withdraw What You DUG. DO Whatever You Want.",
+    title: "DIGDUG.DO | Flatverse Mining and Exploration Game",
+    description: "DIGDUG.DO is home to Flatverse, an online mining and exploration game. Play the Testnet, explore beyond the Ice Wall, and extract finds for simulated rewards.",
   },
 };
 
