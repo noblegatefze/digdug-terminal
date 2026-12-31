@@ -1,3 +1,4 @@
+import { LEGACY_TERMINAL_RETIRES_AT, isLegacyTerminalRetired } from "@/lib/legacyTerminal";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,6 +52,9 @@ const guides = [
   { name: "Beacon", colour: "Gold", portrait: "100% 100%", role: "Surface guide", description: "An upbeat voice for first digs, cargo packs, and getting your finds back to the surface." },
 ];
 
+// Render per request so the retirement wording and footer year are always current.
+export const dynamic = "force-dynamic";
+
 const countdownScript = `
   (() => {
     const time = document.getElementById("fv-terminal-countdown");
@@ -61,7 +65,9 @@ const countdownScript = `
     function update() {
       const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       if (remaining === 0) {
-        time.textContent = "Countdown complete";
+        time.textContent = "Archived";
+        const label = document.getElementById("fv-terminal-label");
+        if (label) label.textContent = "Legacy Terminal";
         window.clearInterval(timer);
         return;
       }
@@ -75,7 +81,8 @@ const countdownScript = `
 `;
 
 export default async function FlatverseHome() {
-  const deadline = new Date("2027-01-01T00:00:00Z");
+  const deadline = new Date(LEGACY_TERMINAL_RETIRES_AT);
+  const retired = isLegacyTerminalRetired();
   const posts = await getDispatchPosts();
   const featured = posts.find((post) => post.id === "toastpunk-last-signal");
   return (
@@ -133,15 +140,15 @@ export default async function FlatverseHome() {
           <span>Signal from beyond the Ice Wall</span>
           <div className="fv-signal-actions">
             <div className="fv-countdown">
-              <small>Legacy Terminal detonation</small>
+              <small id="fv-terminal-label">{retired ? "Legacy Terminal" : "Legacy Terminal detonation"}</small>
               <time id="fv-terminal-countdown" dateTime={deadline.toISOString()} title={deadline.toUTCString()}>
-                {deadline.toUTCString()}
+                {retired ? "Archived" : deadline.toUTCString()}
               </time>
             </div>
             <a className="fv-minor" href="#transmission">Read transmission</a>
           </div>
         </div>
-        <Script id="fv-terminal-countdown-script" strategy="afterInteractive">{countdownScript}</Script>
+        {!retired && <Script id="fv-terminal-countdown-script" strategy="afterInteractive">{countdownScript}</Script>}
         <div className="fv-grid">
           <section className="fv-card fv-play">
             <div className="fv-art"><Image src="/flatverse-ice-wall.jpg" alt="" fill priority sizes="(max-width: 760px) 100vw, 62vw" style={{ objectFit: "cover", objectPosition: "65% 42%" }} /></div>
@@ -173,7 +180,7 @@ export default async function FlatverseHome() {
             </section>
           </div>
         </div>
-        <div className="fv-footer"><Link href="https://old.digdug.do/">Open Legacy Terminal</Link><Link href="https://feed.digdug.do/">Surface Dispatch</Link></div>
+        <div className="fv-footer"><Link href="https://old.digdug.do/">{retired ? "Legacy Terminal archive notice" : "Open Legacy Terminal"}</Link><Link href="https://feed.digdug.do/">Surface Dispatch</Link></div>
         <aside id="enrollment" className="fv-enrollment-banner" aria-label="Explorer enrollment">
           <p><strong>New to Flatverse?</strong> Set up an Explorer account for 10 USDDD in starting practice credit. Legacy accounts may qualify for a bonus.</p>
           <button type="button" className="fv-minor" data-open-explorer-account>Set up account</button>
@@ -182,7 +189,9 @@ export default async function FlatverseHome() {
           <summary>The Last Terminal Transmission</summary>
           <p>For months, ToastPunk’s X account stayed silent. The original founder had been captured. When a digger entered an encrypted command in the Legacy Terminal, the intelligence behind the Ice Wall used it to infiltrate the DIGDUG.DO and USDDD systems in the world of Flatverse.</p>
           <p>The new controllers opened three regions along the Ice Wall and revealed where the real treasure was buried. Take tools underground, extract Blue Orbs, and use the Observatory to see what other explorers are bringing to the surface. The map above ground tells only part of the story. Cross over as an explorer to find out what lies below.</p>
-          <p>In the story, the Legacy Terminal is set to detonate. Existing diggers can migrate through Flatverse Passport. Legacy Terminal registration is closed, and the Terminal is scheduled to retire on 1 January 2027 at 00:00 UTC.</p>
+          {retired
+            ? <p>In the story, the Legacy Terminal has detonated. The real Terminal retired on 1 January 2027 at 00:00 UTC and is now archived. Existing diggers can still migrate through Flatverse Passport with their old username and Terminal Pass.</p>
+            : <p>In the story, the Legacy Terminal is set to detonate. Existing diggers can migrate through Flatverse Passport. Legacy Terminal registration is closed, and the Terminal is scheduled to retire on 1 January 2027 at 00:00 UTC.</p>}
         </details>
         <section className="fv-note" id="explorer-guides">
           <h2>Meet the Explorer Guides</h2>

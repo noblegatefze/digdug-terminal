@@ -1,3 +1,4 @@
+import { isLegacyTerminalRetired } from "@/lib/legacyTerminal";
 const lorePosts: Dispatch[] = [
   {
     "id": "toastpunk-last-signal",
@@ -152,6 +153,11 @@ const officialEntries: Dispatch[] = [
   },
 ];
 
+const retiredNotice = {
+  summary: "The Legacy Terminal retired on 1 January 2027 at 00:00 UTC and is now archived.",
+  body: ["Login, digging, claims and withdrawals no longer run in the Legacy Terminal. Existing diggers can still move their account to Flatverse Passport with their old username and Terminal Pass.", "Existing Fund holders can use the Fund Network for position information and receipts. Legacy Terminal Pass recovery remains available through DigsterBot for accounts already linked to Telegram."],
+};
+
 function useOrbNames(text: string) {
   return text.replace(/\bblue (?:crate|shard)s?\b|\bhidden crates\b|\bdig for crates\b|\bthe crates are under the ice\b/gi, (match) => {
     switch (match.toLowerCase()) {
@@ -199,7 +205,10 @@ async function publicFooters(): Promise<{ post_id: string; links: FooterLink[]; 
 
 export async function getDispatchPosts() {
   const [publishedRows, edits, footers] = await Promise.all([publishedDispatches(), publicEditions(), publicFooters()]);
-  const editorialById = new Map(officialEntries.map((post) => [post.id, post]));
+  const official = isLegacyTerminalRetired()
+    ? officialEntries.map((post) => post.id === "zero-phase" ? { ...post, ...retiredNotice } : post)
+    : officialEntries;
+  const editorialById = new Map(official.map((post) => [post.id, post]));
   const published: Dispatch[] = publishedRows.map((post) => ({
     ...editorialById.get(post.id),
     ...post,
@@ -216,7 +225,7 @@ export async function getDispatchPosts() {
     }
   }
   const publishedCategories = new Set(published.map((post) => post.category));
-  const entries = officialEntries.filter((post) => !publishedCategories.has(post.category));
+  const entries = official.filter((post) => !publishedCategories.has(post.category));
   const editsById = new Map(edits.map(edit => [edit.post_id, edit]));
   const posts: Dispatch[] = [...published, ...entries, ...lorePosts].map<Dispatch>(post => {
     const edit = editsById.get(post.id);
